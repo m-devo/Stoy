@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stoy - The AI Storytelling Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css">
+    <style>
+:root {
+    --primary-color: #00796B; /* Deep Teal */
+    --secondary-color: #00D9C0; /* Vibrant Cyan/Emerald */
+    --dark-color: #12181B; /* Dark, slightly blue-ish grey */
+    --light-color: #f4f4f9;
+    --text-color: #E0E0E0;
+    --card-bg: #1A2226; /* Lighter dark grey */
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--dark-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(18, 24, 27, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--light-color);
+}
+
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+
+.navbar .nav-links li {
+    margin-left: 1.5rem;
+}
+
+.navbar .nav-links a {
+    color: var(--light-color);
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-links a:hover {
+    color: var(--secondary-color);
+}
+
+/* Buttons */
+.btn {
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-align: center;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--secondary-color);
+    color: var(--dark-color);
+    border: 1px solid var(--secondary-color);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 217, 192, 0.2);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.btn-secondary:hover {
+    background: var(--secondary-color);
+    color: var(--dark-color);
+}
+
+.btn-lg {
+    font-size: 1.1rem;
+    padding: 0.8rem 2rem;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 1rem;
+    background: linear-gradient(rgba(18, 24, 27, 0.9), rgba(18, 24, 27, 0.9)), url('https://www.transparenttextures.com/patterns/stardust.png');
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--light-color);
+}
+
+.hero .subtitle {
+    font-size: 1.3rem;
+    max-width: 600px;
+    margin-bottom: 2rem;
+    color: var(--text-color);
+    font-weight: 300;
+}
+
+/* Section Header */
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.section-header p {
+    font-size: 1.1rem;
+    color: #aaa;
+}
+
+/* Features Section */
+.features {
+    padding: 6rem 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: var(--card-bg);
+    padding: 2.5rem 2rem;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card i {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.feature-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+/* How It Works Section */
+.how-it-works {
+    padding: 6rem 0;
+    background: var(--dark-color);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    position: relative;
+}
+
+.step {
+    text-align: center;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: var(--secondary-color);
+    color: var(--dark-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto 1.5rem auto;
+}
+
+.step h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+.footer {
+    background: var(--card-bg);
+    padding: 2rem 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer .social-links a {
+    margin: 0 0.5rem;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+.footer .social-links a:hover {
+    color: var(--secondary-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+    }
+
+    .navbar .nav-links {
+        margin-top: 1rem;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .footer .container {
+        flex-direction: column;
+    }
+
+    .footer p {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Workflow Timeline Section */
+.workflow {
+    padding: 6rem 0;
+    background: var(--card-bg);
+}
+
+.workflow-timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.workflow-timeline::after {
+    content: '';
+    position: absolute;
+    width: 3px;
+    background: var(--secondary-color);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1.5px;
+    opacity: 0.2;
+}
+
+.timeline-item {
+    padding: 1rem 3rem;
+    position: relative;
+    width: 50%;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    padding-left: 50px;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    padding-right: 50px;
+    text-align: left;
+}
+
+.timeline-icon {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    right: -25px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--dark-color);
+    border: 3px solid var(--secondary-color);
+    border-radius: 50%;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.timeline-item:nth-child(even) .timeline-icon {
+    left: -25px;
+}
+
+.timeline-icon i {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.timeline-content {
+    padding: 20px 30px;
+    background: var(--dark-color);
+    position: relative;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timeline-content h3 {
+    margin-bottom: 0.5rem;
+    color: var(--light-color);
+}
+
+@media screen and (max-width: 992px) {
+    .workflow-timeline::after {
+        left: 31px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        left: 0;
+        text-align: left;
+        padding-left: 80px;
+    }
+
+    .timeline-icon {
+        left: 6px;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-icon {
+        left: 6px;
+    }
+}
+
+/* Tech Section */
+.tech {
+    padding: 6rem 0;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.tech-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.tech-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.tech-header i {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-right: 1rem;
+}
+
+.tech-header h3 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.tech-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #ccc;
+}
+
+.tech-card p strong {
+    color: var(--light-color);
+    font-weight: 600;
+}
+
+/* Pricing Section */
+.pricing {
+    padding: 6rem 0;
+    background: var(--dark-color);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    align-items: center;
+}
+
+.pricing-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.pricing-card.popular {
+    transform: scale(1.05);
+    border: 2px solid var(--secondary-color);
+}
+
+.popular-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--secondary-color);
+    color: var(--dark-color);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-bottom-left-radius: 10px;
+}
+
+.pricing-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.pricing-card .price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.pricing-card .price span {
+    color: var(--secondary-color);
+}
+
+.pricing-card .pricing-description {
+    color: #aaa;
+    margin-bottom: 2rem;
+    min-height: 40px;
+}
+
+.pricing-card .features-list {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.pricing-card .features-list li {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.pricing-card .features-list i {
+    color: var(--secondary-color);
+    margin-right: 0.8rem;
+}
+
+.pricing-card .btn {
+    width: 100%;
+}
+
+/* Roadmap Page */
+.roadmap-grid-container {
+    padding: 6rem 0;
+}
+
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+}
+
+.roadmap-phase {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+}
+
+.roadmap-phase-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-right: 2rem;
+    display: flex;
+    align-items: center;
+}
+
+.roadmap-phase-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.roadmap-phase-content p {
+    color: #aaa;
+    margin-bottom: 1.5rem;
+}
+
+.roadmap-phase-content ul {
+    list-style: none;
+}
+
+.roadmap-phase-content li {
+    margin-bottom: 0.5rem;
+}
+
+.roadmap-phase-content li i {
+    color: var(--secondary-color);
+    margin-right: 0.8rem;
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Stoy</a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#workflow">Workflow</a></li>
+                <li><a href="#tech">Tech</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Stop Stitching, Start Storytelling.</h1>
+            <p class="subtitle">The first AI platform that learns your characters and style for perfectly consistent comics and visual stories.</p>
+            <a href="#pricing" class="btn btn-primary btn-lg">Choose Your Plan</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="features" class="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>A True AI Co-Creator</h2>
+                    <p>Stoy moves beyond simple generation. It's an assistant that understands visual storytelling.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="bi bi-palette-fill"></i>
+                        <h3>The Consistency Engine</h3>
+                        <p>Lock in your character designs and art style. Generate perfectly consistent art across every single panel.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="bi bi-film"></i>
+                        <h3>AI-Powered Storyboarding</h3>
+                        <p>Turn your script into visual choices. Get suggestions for camera angles, poses, and panel flows.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        <h3>Dynamic Comic Layouts</h3>
+                        <p>Automated paneling, speech bubbles, and lettering that you can fine-tune instantly. No more tedious manual placement.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="bi bi-shield-check"></i>
+                        <h3>Family-First Safety</h3>
+                        <p>Create with confidence. Our built-in guardrails prevent the generation of unsafe or inappropriate content.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="workflow" class="workflow">
+            <div class="container">
+                <div class="section-header">
+                    <h2>From Spark to Story</h2>
+                    <p>A deep dive into the collaborative process that respects your vision.</p>
+                </div>
+                <div class="workflow-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="bi bi-lightbulb-fill"></i></div>
+                        <div class="timeline-content">
+                            <h3>1. The Spark: Your Idea</h3>
+                            <p>It all starts with your unique concept. Stoy is a canvas for your imagination, not a replacement for it. You bring the plot, the characters, and the world.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="bi bi-person-bounding-box"></i></div>
+                        <div class="timeline-content">
+                            <h3>2. Conception: The Character Soul</h3>
+                            <p>Upload your reference sheets. The AI learns your character's design, expressions, and key features to create a reusable, consistent Character Model.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="bi bi-brush-fill"></i></div>
+                        <div class="timeline-content">
+                            <h3>3. Definition: The World's Style</h3>
+                            <p>Provide key art or style examples. The AI absorbs your artistic DNA—color palettes, line weight, textures—to create a Style Essence for your project.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="bi bi-camera-reels-fill"></i></div>
+                        <div class="timeline-content">
+                            <h3>4. Collaboration: The AI Director</h3>
+                            <p>Input your script. The AI suggests camera angles, compositions, and poses, using your Character Models and Style Essence to generate on-brand storyboards.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="bi bi-pencil-fill"></i></div>
+                        <div class="timeline-content">
+                            <h3>5. Refinement: The Artist's Touch</h3>
+                            <p>You are the final arbiter. Regenerate panels, tweak details with simple prompts, and adjust layouts. The AI is your assistant, you are the director.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="bi bi-book-fill"></i></div>
+                        <div class="timeline-content">
+                            <h3>6. Assembly: The Final Page</h3>
+                            <p>Stoy helps assemble your panels, adds your lettering and speech bubbles, and exports high-resolution pages ready for publishing. Your story, finally told.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech" class="tech">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Powering the Engine</h2>
+                    <p>A look at the robust, scalable, and modern stack behind Stoy.</p>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-header">
+                            <i class="bi bi-display"></i>
+                            <h3>Frontend</h3>
+                        </div>
+                        <p>A dynamic and responsive user experience built with **React** and the **Vite** toolchain for lightning-fast development. State is managed via **Redux Toolkit** for predictability. Styled with a custom design system to ensure a beautiful and intuitive interface.</p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-header">
+                            <i class="bi bi-server"></i>
+                            <h3>Backend API</h3>
+                        </div>
+                        <p>A high-performance API built with **Python** and **FastAPI**, chosen for its speed and seamless integration with the ML ecosystem. It handles user authentication, project management, and orchestrates calls to the various AI services via a message queue (**RabbitMQ**).</p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-header">
+                            <i class="bi bi-cpu-fill"></i>
+                            <h3>AI/ML Pipeline</h3>
+                        </div>
+                        <p>The core of Stoy. Character and Style models are created by fine-tuning a foundational diffusion model using **LoRA (Low-Rank Adaptation)**. Inference is handled by a dedicated, GPU-accelerated service, ensuring high-speed image generation.</p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-header">
+                            <i class="bi bi-database-fill"></i>
+                            <h3>Databases</h3>
+                        </div>
+                        <p>A multi-database approach for optimal performance: **PostgreSQL** for relational data (users, projects), a **Vector Database** (e.g., Milvus) for storing and querying character/style embeddings, and **Redis** for caching and session management.</p>
+                    </div>
+                     <div class="tech-card">
+                        <div class="tech-header">
+                            <i class="bi bi-cloud-fill"></i>
+                            <h3>Infrastructure</h3>
+                        </div>
+                        <p>The entire platform is containerized using **Docker** and orchestrated with **Kubernetes** for scalability and resilience. Deployed on **AWS**, leveraging services like **S3** for asset storage, **EC2** for GPU instances, and a CI/CD pipeline with **GitHub Actions** for automated deployment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Choose Your Creative Plan</h2>
+                    <p>A plan for every stage of the creative journey.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Spark Plan</h3>
+                        <p class="price"><span>$0</span>/ mo</p>
+                        <p class="pricing-description">For hobbyists and those exploring new ideas.</p>
+                        <ul class="features-list">
+                            <li><i class="bi bi-check-circle-fill"></i> 1 Active Project</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 1 Unique Character Model</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 100 Image Generations/mo</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Watermarked Exports</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">Start for Free</a>
+                    </div>
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <h3>Creator Plan</h3>
+                        <p class="price"><span>$22</span>/ mo</p>
+                        <p class="pricing-description">For indie creators and professionals.</p>
+                        <ul class="features-list">
+                            <li><i class="bi bi-check-circle-fill"></i> 10 Active Projects</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 15 Unique Character Models</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 2,000 Image Generations/mo</li>
+                            <li><i class="bi bi-check-circle-fill"></i> No Watermarks</li>
+                            <li><i class="bi bi-check-circle-fill"></i> High-Resolution Exports</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Choose Creator</a>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Studio Plan</h3>
+                        <p class="price"><span>Custom</span></p>
+                        <p class="pricing-description">For professional teams and production houses.</p>
+                        <ul class="features-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Unlimited Projects</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Unlimited Character Models</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Unlimited Generations</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Team Collaboration Tools</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Priority Support & API Access</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="roadmap-grid-container">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Implementation Roadmap</h2>
+                    <p>From foundation to launch, here is the phased plan to bring Stoy to life.</p>
+                </div>
+                <div class="roadmap-grid">
+
+                    <div class="roadmap-phase">
+                        <div class="roadmap-phase-number">0</div>
+                        <div class="roadmap-phase-content">
+                            <h3>Project Foundation & Setup</h3>
+                            <p>Laying the groundwork for a robust and scalable application.</p>
+                            <ul>
+                                <li><i class="bi bi-check"></i> Version Control (Git Monorepo)</li>
+                                <li><i class="bi bi-check"></i> Project Management Board (Jira/Trello)</li>
+                                <li><i class="bi bi-check"></i> Containerization (Docker & Docker Compose)</li>
+                                <li><i class="bi bi-check"></i> Initial Cloud Setup (AWS S3 & IAM)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-phase">
+                        <div class="roadmap-phase-number">1</div>
+                        <div class="roadmap-phase-content">
+                            <h3>Core Backend & User Management</h3>
+                            <p>Building the application's backbone and user-facing services.</p>
+                            <ul>
+                                <li><i class="bi bi-check"></i> Database Schema Design (PostgreSQL)</li>
+                                <li><i class="bi bi-check"></i> User Authentication API (FastAPI & JWT)</li>
+                                <li><i class="bi bi-check"></i> Project Management CRUD Endpoints</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-phase">
+                        <div class="roadmap-phase-number">2</div>
+                        <div class="roadmap-phase-content">
+                            <h3>The AI Consistency Engine</h3>
+                            <p>Developing the core AI magic for character and style consistency.</p>
+                            <ul>
+                                <li><i class="bi bi-check"></i> Base Model Selection & LoRA Fine-Tuning Research</li>
+                                <li><i class="bi bi-check"></i> Vector Database Setup (Milvus/Pinecone)</li>
+                                <li><i class="bi bi-check"></i> GPU-Accelerated Inference Service</li>
+                                <li><i class="bi bi-check"></i> Asynchronous Job Queue (RabbitMQ)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-phase">
+                        <div class="roadmap-phase-number">3</div>
+                        <div class="roadmap-phase-content">
+                            <h3>Frontend Application</h3>
+                            <p>Creating the intuitive and beautiful user interface for creators.</p>
+                            <ul>
+                                <li><i class="bi bi-check"></i> Scaffold Application (React & Vite)</li>
+                                <li><i class="bi bi-check"></i> Build Core UI Components & Layouts</li>
+                                <li><i class="bi bi-check"></i> API Integration for Users & Projects</li>
+                                <li><i class="bi bi-check"></i> Develop the "Studio" Creator Interface</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-phase">
+                        <div class="roadmap-phase-number">4</div>
+                        <div class="roadmap-phase-content">
+                            <h3>Deployment & Scalability</h3>
+                            <p>Preparing the platform for a worldwide audience.</p>
+                            <ul>
+                                <li><i class="bi bi-check"></i> CI/CD Automation (GitHub Actions)</li>
+                                <li><i class="bi bi-check"></i> Kubernetes Orchestration (Amazon EKS)</li>
+                                <li><i class="bi bi-check"></i> Managed Cloud Databases (AWS RDS)</li>
+                                <li><i class="bi bi-check"></i> GPU Node Auto-Scaling Configuration</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Stoy. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+// Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+    </script>
+</body>
+</html>
